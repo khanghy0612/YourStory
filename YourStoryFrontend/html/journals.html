@@ -1,55 +1,81 @@
-    <!DOCTYPE html>
-    <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Journals</title>
-    </head>
 
-    <body>
-        <!-- Back to home -->
-        <div>
-            <a href="home.html">
-                Back
-            </a>
-        </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journals</title>
+    <link rel="stylesheet" href="../css/journals.css">
+</head>
 
-        <button onclick="LoadJournals('desc')">
-            New to Old
+<body>
+    <div class="back-section">
+        <button class="back-button" type="button"
+            onclick="window.location.href='home.html'">
+            Quay lại
         </button>
+    </div>
 
-        <button onclick="LoadJournals('asc')">
-            Old to New
-        </button>
+    <div class="journals-container">
 
-        <div>
-            <h1> Journals </h1>
+        <!-- Header -->
+        <div class="journals-header">
+            <!-- <h1 class="journals-title">Journals</h1> -->
+
+            <div class="sort-section">
+                <button class="sort-button" type="button"
+                    onclick="LoadJournals('desc')">
+                    Từ nay tới trước
+                </button>
+
+                <button class="sort-button" type="button"
+                    onclick="LoadJournals('asc')">
+                    Từ trước tới nay
+                </button>
+            </div>
         </div>
 
         <!-- Notice -->
         <div id="notice"></div>
-        
-        <!-- PUBLISHED -->
-        <div>
-            <h2> Published </h2>
-            <div id="publishedContainer"> 
 
+        <!-- Journals content -->
+        <div class="journals-content">
+
+            <!-- Published -->
+            <div class="published-section journal-panel">
+                <h2 class="section-title"> Đã viết </h2>
+
+                <div id="publishedContainer" class="journal-container">
+                </div>
             </div>
-        
+
+            <!-- Draft -->
+            <div class="draft-section journal-panel">
+                <h2 class="section-title"> Nháp </h2>
+
+                <div id="draftContainer" class="journal-container">
+                </div>
+            </div>
+
         </div>
+    </div>
 
-        <hr>
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal-overlay">
+        <div class="delete-modal">
+            <h2>Xóa nhật ký ?</h2>
 
-        <!-- DRAFT -->
-        <div>
-            <h2> Draft </h2>
-            <div id="draftContainer"> 
+            <p> Bạn chắc chắn muốn xóa nhật ký này ? </p>
 
+            <div class="modal-buttons">
+                <button type="button" id="confirmDelete"> Xóa </button>
+
+                <button type="button" id="cancelDelete"> Hủy </button>
             </div>
         </div>
+    </div>
 
-        <script src="../js/config.js"></script>
-
-        <script src="../js/journals.js"></script>
-    </body>
-    </html>
+    <script src="../js/config.js"></script>
+    <script src="../js/journals.js"></script>
+</body>
+</html>

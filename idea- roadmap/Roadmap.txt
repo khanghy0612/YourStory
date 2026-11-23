@@ -113,8 +113,10 @@ LIST
 	[X] Home
 	[X] Profile
 	[X] Write journal
-	[ ] Journals
-	[ ] Lists
+	[X] Journals
+	[X] Lists
+	[ ] view-list
+	[ ] view-journal
 * [X] Chuyển sang tiếng Việt
 * [ ] Loading State
 * [ ] BCrypt Password Hashing

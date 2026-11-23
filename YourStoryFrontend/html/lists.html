@@ -4,47 +4,80 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lists</title>
+    <link rel="stylesheet" href="../css/lists.css">
 </head>
 
 <body>
-    <!-- Back to home -->
-    <div>
-        <a href="home.html">
-            Back
-        </a>
-    </div>
-
-    <button onclick="LoadLists('desc')">
-        New to Old
-    </button>
-
-    <button onclick="LoadLists('asc')">
-        Old to New
-    </button>
-
-    <div>
-        <h1>
-            Lists
-        </h1>
-    </div>
-
-    <!-- Notice -->
-    <div id="notice"></div>
-
-    <div>
-        <h2>
-            Create List
-        </h2>
-        <input id="listName" type="text" placeholder="A new List name">
-        <button onclick="CreateList()"> 
-            Create List
+    <div class="back-section">
+        <button class="back-button" type="button"
+            onclick="window.location.href='home.html'">
+            Quay lại
         </button>
     </div>
 
-    <div id="listContainer"></div>
+    <div class="lists-container">
+
+        <!-- Header -->
+        <div class="lists-header">
+            <div class="sort-section">
+                <button class="sort-button" type="button"
+                    onclick="LoadLists('desc')">
+                    Từ nay tới trước
+                </button>
+
+                <button class="sort-button" type="button"
+                    onclick="LoadLists('asc')">
+                    Từ trước tới nay
+                </button>
+            </div>
+        </div>
+
+
+        <!-- Create List -->
+        <div class="create-list-section">
+            <!-- <h2 class="section-title"> Tạo danh mục </h2> -->
+
+            <div class="create-list-form">
+                <input id="listName" type="text"
+                    placeholder="Tên danh mục mới">
+
+                <button type="button" class="create-list-button"
+                    onclick="CreateList()">
+                    Tạo danh mục
+                </button>
+            </div>
+
+            <!-- Notice -->
+            <div id="notice"></div>
+        </div>
+
+        <!-- Lists content -->
+        <div class="lists-content">
+            <div class="list-panel">
+                <h2 class="section-title"> Danh mục của bạn </h2>
+
+                <div id="listContainer" class="list-container">
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal-overlay">
+        <div class="delete-modal">
+            <h2>Xóa danh mục ?</h2>
+
+            <p> Bạn chắc chắn muốn xóa danh mục này ?</p>
+
+            <div class="modal-buttons">
+                <button type="button" id="confirmDelete"> Xóa </button>
+                <button type="button" id="cancelDelete"> Hủy </button>
+            </div>
+        </div>
+    </div>
 
     <script src="../js/config.js"></script>
     <script src="../js/lists.js"></script>
-
 </body>
 </html>

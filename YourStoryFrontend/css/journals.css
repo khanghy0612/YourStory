@@ -1,0 +1,349 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Lora', sans-serif;
+    margin: 0;
+    height: 100vh;
+    padding: 8vh 5vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow: hidden;
+
+    background-color: #DDCEB2;
+    background-image:
+        linear-gradient(
+            to bottom left,
+            rgba(255, 248, 225, 0.45) 0%,
+            rgba(255, 248, 225, 0.20) 35%,
+            rgba(120, 90, 55, 0.08) 65%,
+            rgba(100, 70, 40, 0.30) 100%
+        ),
+        url('../assets/lined-paper.svg');
+
+    background-repeat: no-repeat, repeat;
+    background-size: 100% 100%, 100% 40px;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* Back button */
+.back-section {
+    position: absolute;
+    top: 3vh;
+    left: 4vh;
+}
+
+.back-button {
+    font-family: 'Lora', sans-serif;
+    font-size: 1.6vh;
+    padding: 8px 20px;
+
+    border: 2px solid #060706;
+    border-radius: 2vh;
+    background-color: #F0E5CC;
+    cursor: pointer;
+
+    transition: all 0.12s ease;
+}
+
+.back-button:hover {
+    color: #FAF6EB;
+    background-color: #A18468;
+}
+
+.back-button:active {
+    transform: scale(0.98) translateY(2px);
+}
+
+/* Journals container */
+.journals-container {
+    width: 70vh;
+    max-width: 140vh;
+    min-width: 0;
+    min-height: 0;
+    padding: 3vh;
+    margin-top: 0vh;
+
+    display: flex;
+    overflow: hidden;
+    flex-direction: column;
+    gap: 2vh;
+    flex: 1;
+}
+
+
+/* Header */
+.journals-header {
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.journals-title {
+    font-size: 4vh;
+    font-weight: 600;
+    font-style: italic;
+    letter-spacing: 0.4vh;
+    color: #060706;
+    margin: 0;
+}
+
+/* Sort buttons */
+.sort-section {
+    display: flex;
+    gap: 1vh;
+    margin-top: 0vh;
+}
+
+.sort-button {
+    font-family: 'Lora', sans-serif;
+    font-weight: 500;
+    font-size: 1.6vh;
+
+    padding: 1vh 2vh;
+
+    border: 2px solid #060706;
+    border-radius: 2vh;
+    background-color: #F0E5CC;
+    color: #060706;
+    cursor: pointer;
+
+    transition: all 0.12s ease;
+}
+
+
+.sort-button:hover {
+    color: #FAF6EB;
+    background-color: #A18468;
+}
+
+.sort-button:active {
+    transform: scale(0.98) translateY(2px);
+}
+
+/* Journals content */
+.journals-content {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 3vh;
+    align-items: stretch;
+}
+
+/* Published and Draft panels */
+.journal-panel {
+    min-width: 40vh;
+    min-height: 0;
+    height: 75vh;
+    padding: 2.5vh;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 2vh;
+    overflow: hidden;
+
+    background-color: rgba(240, 229, 204, 0.75);
+    border: 2px solid #060706;
+    border-radius: 1.5vh;
+}
+
+.section-title {
+    font-size: 3vh;
+    /* font-style: italic; */
+    font-weight: 600;
+    color: #060706;
+    margin: 1vh 0 1vh;
+    bottom: none;
+    flex-shrink: 0;
+}
+
+.journal-container {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 2vh;
+
+    overflow-y: auto;
+}
+
+.journal-date {
+    font-size: 1.8vh;
+    font-style: italic;
+    font-weight: 500;
+    color: #060706;
+    margin-top: 0.5vh;
+    align-self: flex-start;
+    margin-top: 0.5vh;
+    margin-left: 9vh;
+}
+
+/* Journal card */
+.journal-card {
+    border: 2px solid #060706;
+    border-radius: 1vh;
+    padding: 1vh 1.5vh 1.5vh;
+    background-color: #FAF4E6;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3vh;
+}
+
+.journal-card h3 {
+    margin-top: 0.5vh;
+    font-style: italic;
+    margin-bottom: 0.5vh;
+    font-weight: 500;
+    align-self: flex-start;
+    margin-left: 6vh;
+}
+
+/* Journal actions */
+.journal-actions {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 1.5vh;
+    margin-top: 1vh;
+    margin-left: 5vh;
+}
+
+/* Journal buttons */
+.journal-button {
+    width: 9vh;
+    min-width: 0vh;
+    padding: 0.7vh 2vh;
+
+    font-family: 'Lora', sans-serif;
+    font-size: 1.4vh;
+    font-weight: 500;
+
+    align-items: flex-start;
+
+    border: 2px solid #060706;
+    border-radius: 2vh;
+    background-color: #F0E5CC;
+    color: #060706;
+    cursor: pointer;
+
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.journal-button:hover {
+    color: #FAF6EB;
+    background-color: #A18468;
+}
+
+.journal-button:active {
+    transform: scale(0.98) translateY(2px);
+}
+
+/* Delete Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 1000;
+}
+
+/* Delete Modal Box */
+.delete-modal {
+    width: 45vh;
+    padding: 4vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2vh;
+
+    background-color: #F0E5CC;
+    border: 2px solid #060706;
+    border-radius: 1.5vh;
+
+    box-shadow: 0 1vh 3vh rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+.delete-modal h2 {
+    font-size: 2.7vh;
+    font-weight: 600;
+    margin: 0;
+    color: #060706;
+}
+
+.delete-modal p {
+    font-size: 1.7vh;
+    font-weight: 500;
+    margin: 0;
+    color: #060706;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 2vh;
+    margin-top: 1vh;
+}
+
+.modal-buttons button {
+    width: 12vh;
+    padding: 1vh 2vh;
+
+    font-family: 'Lora', sans-serif;
+    font-size: 1.5vh;
+    font-weight: 500;
+
+    border: 2px solid #060706;
+    border-radius: 2vh;
+    background-color: #F0E5CC;
+    color: #060706;
+
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+#confirmDelete:hover,
+#cancelDelete:hover {
+    background-color: #A18468;
+    color: #FAF6EB;
+}
+
+#confirmDelete:active,
+#cancelDelete:active {
+    transform: scale(0.98) translateY(2px);
+}
+
+
+/* Notice */
+#notice {
+    font-size: 1.5vh;
+    color: #060706;
+    text-align: center;
+}
+

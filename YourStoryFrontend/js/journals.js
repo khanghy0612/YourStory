@@ -2,6 +2,8 @@ const token = CheckLogin();
 
 async function LoadJournals(order)
 {
+    localStorage.setItem("journalOrder", order);
+
     document.getElementById("notice").innerText = "";
 
     try
@@ -32,17 +34,21 @@ async function LoadJournals(order)
             if (journal.is_draft)
             {
                 draftContainer.innerHTML +=
-                `<div>
-                    <h3>${journal.title}</h3>
-                    <p>${day}</p>
+                `<div class="journal-card">
+                    <h3> #${journal.title}</h3>
+                    <p class="journal-date" >${day}</p>
 
-                    <a href="write-journal.html?id=${journal.id}">
-                        Chỉnh sửa
-                    </a>
+                    <div class="journal-actions">
+                        <button class="journal-button" type="button"
+                            onclick="window.location.href='write-journal.html?id=${journal.id}'">
+                            Sửa
+                        </button>
 
-                    <button onclick="DeleteJournal(${journal.id})">
-                        Xóa
-                    </button>
+                        <button class="journal-button" type="button"
+                            onclick="ShowDeleteModal(${journal.id})">
+                            Xóa
+                        </button>
+                    </div>
                 </div>`;
             }
 
@@ -50,17 +56,22 @@ async function LoadJournals(order)
             else
             {
                 publishedContainer.innerHTML +=
-                `<div>
-                    <h3>${journal.title}</h3>
-                    <p>${day}</p>
+                `<div class="journal-card">
+                    <h3> #${journal.title}</h3>
+                    <p class="journal-date" >${day}</p>
 
-                    <a href="view-journal.html?id=${journal.id}">
-                        Xem
-                    </a>
+                    <div class="journal-actions">
+                        <button class="journal-button" type="button"
+                            onclick="window.location.href='view-journal.html?id=${journal.id}'">
+                            Xem
+                        </button>
 
-                    <button onclick="DeleteJournal(${journal.id})">
-                        Xóa
-                    </button>
+                        <button class="journal-button" type="button"
+                            onclick="ShowDeleteModal(${journal.id})">
+                            Xóa
+                        </button>
+                        
+                    </div>
                 </div>`;
             }
         }
@@ -85,11 +96,14 @@ async function LoadJournals(order)
     }
 }
 
-LoadJournals("desc");
+const savedOrder = localStorage.getItem("journalOrder") || "desc";
+LoadJournals(savedOrder);
 
 
 async function DeleteJournal(id)
 {
+    HideDeleteModal();
+    
     try
     {
         const response = await fetch(
@@ -103,7 +117,7 @@ async function DeleteJournal(id)
             }
         );
         await HandleResponse(response);
-        LoadJournals("desc");
+        LoadJournals(localStorage.getItem("journalOrder") || "desc");
     }
     catch (error)
     {
@@ -132,4 +146,33 @@ async function DeleteJournal(id)
     }
             
 }
+
+// Delete Modal
+let selectedJournalId = null;
+
+function ShowDeleteModal(id)
+{
+    selectedJournalId = id;
+    document.getElementById("deleteModal").style.display = "flex";
+}
+
+function HideDeleteModal()
+{
+    selectedJournalId = null;
+    document.getElementById("deleteModal").style.display = "none";
+}
+
+document.getElementById("cancelDelete").addEventListener("click", HideDeleteModal);
+
+document.getElementById("confirmDelete").addEventListener("click", () =>
+{
+    if (selectedJournalId !== null)
+        DeleteJournal(selectedJournalId);
+});
+
+document.getElementById("deleteModal").addEventListener("click", (event) =>
+{
+    if (event.target.id === "deleteModal")
+        HideDeleteModal();
+});
 

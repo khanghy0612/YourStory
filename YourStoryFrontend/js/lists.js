@@ -2,6 +2,7 @@
 
     async function LoadLists(order)
     {
+        localStorage.setItem("listOrder", order);
         document.getElementById("notice").innerText = "";
 
         try
@@ -26,21 +27,19 @@
                 const day = new Date(list.created_day).toLocaleDateString("vi-VN");
 
                 listContainer.innerHTML +=
-                `<div>
+                `<div class="list-card">
                     <h3>${list.lists_name}</h3>
-                    <p>${day}</p>
+                    <p class="list-date">${day}</p>
 
-                    <button onclick="RenameList(${list.id})">
-                        Đổi tên
-                    </button>
+                    <div class="list-actions">
+                        <a class="list-button" href="view-list.html?id=${list.id}">
+                            Xem
+                        </a>
 
-                    <a href="view-list.html?id=${list.id}">
-                        Xem
-                    </a>
-
-                    <button onclick="DeleteList(${list.id})">
-                        Xóa
-                    </button>
+                        <button class="list-button" onclick="ShowDeleteModal(${list.id})">
+                            Xóa
+                        </button>
+                    </div>
                 </div>`;
             }
         }
@@ -61,100 +60,8 @@
         }
     }
 
-    LoadLists("desc");
-
-    async function DeleteList(id)
-    {
-        document.getElementById("notice").innerText = "";
-
-        try
-        {
-            const response = await fetch(
-                `${URL}/List/${id}`,
-                {
-                    method: "DELETE",
-                    headers:
-                    {
-                        "Authorization": `Bearer ${token}`
-                    }
-                }
-            );
-
-            await HandleResponse(response);
-            await LoadLists("desc");
-        }
-        catch (error)
-        {
-            if (error.message === "Failed to fetch")
-                document.getElementById("notice").innerText =
-                    "Chưa thể kết nối với máy chủ.";
-            else if (error.status === 401)
-            {
-                localStorage.removeItem("token");
-                document.getElementById("notice").innerText =
-                    "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.";
-            }
-            else if (error.status === 403)
-                document.getElementById("notice").innerText =
-                    "Bạn không có quyền xóa danh sách này.";
-            else if (error.status === 404)
-                document.getElementById("notice").innerText =
-                    "Không tìm thấy danh sách cần xóa.";
-            else
-                document.getElementById("notice").innerText =
-                    "Không thể xóa danh sách. Vui lòng thử lại.";
-        }
-    }
-
-
-    async function RenameList(id)
-    {
-        const newName = prompt("Nhập tên mới cho danh sách:");
-
-        if (newName === null || newName.trim() === "")
-            return;
-
-        document.getElementById("notice").innerText = "";
-
-        try
-        {
-            const response = await fetch(
-                `${URL}/List/${id}?newName=${encodeURIComponent(newName.trim())}`,
-                {
-                    method: "PUT",
-                    headers:
-                    {
-                        "Authorization": `Bearer ${token}`
-                    }
-                }
-            );
-
-            await HandleResponse(response);
-            await LoadLists("desc");
-        }
-        catch (error)
-        {
-            if (error.message === "Failed to fetch")
-                document.getElementById("notice").innerText =
-                    "Chưa thể kết nối với máy chủ.";
-            else if (error.status === 401)
-            {
-                localStorage.removeItem("token");
-                document.getElementById("notice").innerText =
-                    "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.";
-            }
-            else if (error.status === 403)
-                document.getElementById("notice").innerText =
-                    "Bạn không có quyền đổi tên danh sách này.";
-            else if (error.status === 404)
-                document.getElementById("notice").innerText =
-                    "Không tìm thấy danh sách cần đổi tên.";
-            else
-                document.getElementById("notice").innerText =
-                    "Không thể đổi tên danh sách. Vui lòng thử lại.";
-        }
-    }
-
+    const savedOrder = localStorage.getItem("listOrder") || "desc";
+    LoadLists(savedOrder);
 
     async function CreateList()
     {
@@ -163,7 +70,7 @@
         if (name === "")
         {
             document.getElementById("notice").innerText =
-                "Vui lòng nhập tên danh sách.";
+                "Chưa nhập tên danh mục";
             return;
         }
 
@@ -205,7 +112,134 @@
             }
             else
                 document.getElementById("notice").innerText =
-                    "Không thể tạo danh sách. Vui lòng thử lại.";
+                    "Không thể tạo danh mục. Vui lòng thử lại.";
         }
     }
+
+
+    // Rename list
+    async function RenameList(id)
+    {
+        const newName = prompt("Nhập tên mới cho danh mục: ");
+
+        if (newName === null || newName.trim() === "")
+            return;
+
+        document.getElementById("notice").innerText = "";
+
+        try
+        {
+            const response = await fetch(
+                `${URL}/List/${id}?newName=${encodeURIComponent(newName.trim())}`,
+                {
+                    method: "PUT",
+                    headers:
+                    {
+                        "Authorization": `Bearer ${token}`
+                    }
+                }
+            );
+
+            await HandleResponse(response);
+            LoadLists(localStorage.getItem("listOrder") || "desc");
+        }
+        catch (error)
+        {
+            if (error.message === "Failed to fetch")
+                document.getElementById("notice").innerText =
+                    "Chưa thể kết nối với máy chủ.";
+            else if (error.status === 401)
+            {
+                localStorage.removeItem("token");
+                document.getElementById("notice").innerText =
+                    "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.";
+            }
+            else if (error.status === 403)
+                document.getElementById("notice").innerText =
+                    "Bạn không có quyền đổi tên danh sách này.";
+            else if (error.status === 404)
+                document.getElementById("notice").innerText =
+                    "Không tìm thấy danh sách cần đổi tên.";
+            else
+                document.getElementById("notice").innerText =
+                    "Không thể đổi tên danh sách. Vui lòng thử lại.";
+        }
+    }
+
+
+
+    // Delete List
+    async function DeleteList(id)
+    {
+        HideDeleteModal(id);
+        document.getElementById("notice").innerText = "";
+
+        try
+        {
+            const response = await fetch(
+                `${URL}/List/${id}`,
+                {
+                    method: "DELETE",
+                    headers:
+                    {
+                        "Authorization": `Bearer ${token}`
+                    }
+                }
+            );
+
+            await HandleResponse(response);
+            LoadLists(localStorage.getItem("listOrder") || "desc");
+        }
+        catch (error)
+        {
+            if (error.message === "Failed to fetch")
+                document.getElementById("notice").innerText =
+                    "Chưa thể kết nối với máy chủ.";
+            else if (error.status === 401)
+            {
+                localStorage.removeItem("token");
+                document.getElementById("notice").innerText =
+                    "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.";
+            }
+            else if (error.status === 403)
+                document.getElementById("notice").innerText =
+                    "Bạn không có quyền xóa danh sách này.";
+            else if (error.status === 404)
+                document.getElementById("notice").innerText =
+                    "Không tìm thấy danh sách cần xóa.";
+            else
+                document.getElementById("notice").innerText =
+                    "Không thể xóa danh sách. Vui lòng thử lại.";
+        }
+    }
+
+
+// Delete Modal
+let selectedListId = null;
+
+function ShowDeleteModal(id)
+{
+    selectedListId = id;
+    document.getElementById("deleteModal").style.display = "flex";
+}
+
+function HideDeleteModal(id)
+{
+    selectedListId = id;
+    document.getElementById("deleteModal").style.display = "none";
+}
+
+document.getElementById("cancelDelete").addEventListener("click", HideDeleteModal);
+
+document.getElementById("confirmDelete").addEventListener("click", () =>
+{
+    if (selectedListId !== null)
+    DeleteList(selectedListId);
+});
+
+document.getElementById("deleteModal").addEventListener("click", (event) =>
+{
+    if (event.target.id === "deleteModal")
+        HideDeleteModal();
+});
 
