@@ -60,17 +60,21 @@
                     .toLocaleDateString("vi-VN");
 
                 JournalContainer.innerHTML +=
-                `<div>
-                    <h3>${journal.title}</h3>
-                    <p>${day}</p>
+                `<div class="journal-card">
+                    <h3>#${journal.title}</h3>
+                    <p class="journal-date">${day}</p>
 
-                    <a href="view-journal.html?id=${journal.id}">
-                        Xem
-                    </a>
+                    <div class="journal-actions">
+                        <button class="journal-button" type="button"
+                            onclick="window.location.href='view-journal.html?id=${journal.id}'">
+                            Xem
+                        </button>
 
-                    <button onclick="AddJournal(${journal.id})">
-                        Thêm vào danh sách
-                    </button>
+                        <button class="journal-button" type="button"
+                            onclick="AddJournal(${journal.id})">
+                            Thêm
+                        </button>
+                    </div>
                 </div>`;
             }
 

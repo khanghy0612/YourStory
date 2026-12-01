@@ -59,17 +59,21 @@
                     .toLocaleDateString("vi-VN");
 
                 JournalsContainer.innerHTML +=
-                `<div>
-                    <h3>${journal.title}</h3>
-                    <p>${day}</p>
+                `<div class="journal-card">
+                    <h3> #${journal.title}</h3>
+                    <p class="journal-date" >${day}</p>
 
-                    <a href="view-journal.html?id=${journal.id}">
-                        Xem
-                    </a>
+                    <div class="journal-actions">
+                        <button class="journal-button" type="button"
+                            onclick="window.location.href='view-journal.html?id=${journal.id}'">
+                            Xem
+                        </button>
 
-                    <button onclick="RemoveJournal(${journal.id})">
-                        Gỡ khỏi danh sách
-                    </button>
+                        <button class="journal-button" type="button"
+                            onclick="RemoveJournal(${journal.id})">
+                            Gỡ 
+                        </button>
+                        </div>
                 </div>`;
             }
         }
@@ -114,11 +118,6 @@
 
     async function RemoveJournal(journalID)
     {
-        const confirmRemove =
-            confirm("Bạn có chắc muốn gỡ nhật ký này khỏi danh sách?");
-
-        if (!confirmRemove)
-            return;
 
         document.getElementById("notice").innerText = "";
 

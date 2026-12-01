@@ -107,7 +107,7 @@ namespace YourStoryAPI.Controllers
 
         //DELETE journal
         [HttpDelete("{id}")]
-        public IActionResult Delete(int id)
+        public async Task<IActionResult> Delete(int id)
         {
             Journal? journal = Find(id);
             
@@ -116,13 +116,29 @@ namespace YourStoryAPI.Controllers
             if (journal.users_id != GetUserId())
                 return Forbid();
 
-            //Delete conect with lists
-            List<Lists_Journals> connects = _context.L_J.Where(x => x.journals_id == id).ToList();
+            ////Delete conect with lists
+            //List<Lists_Journals> connects = _context.L_J.Where(x => x.journals_id == id).ToList();
+            //_context.L_J.RemoveRange(connects);
+
+            ////Delete this journal
+            //_context.Journals.Remove(journal);
+            //_context.SaveChanges();
+            //return Ok("Deleted");
+
+            // Delete connect with lists
+            List<Lists_Journals> connects = _context.L_J
+                .Where(x => x.journals_id == id)
+                .ToList();
+
             _context.L_J.RemoveRange(connects);
 
-            //Delete this journal
+            // Save the deleted connections first
+            await _context.SaveChangesAsync();
+
+            // Delete this journal
             _context.Journals.Remove(journal);
-            _context.SaveChanges();
+            await _context.SaveChangesAsync();
+
             return Ok("Deleted");
         }
 

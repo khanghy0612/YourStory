@@ -115,8 +115,9 @@ LIST
 	[X] Write journal
 	[X] Journals
 	[X] Lists
-	[ ] view-list
-	[ ] view-journal
+	[X] view-list
+	[X] view-journal
+	[X] add-journal-to-list
 * [X] Chuyển sang tiếng Việt
 * [ ] Loading State
 * [ ] BCrypt Password Hashing

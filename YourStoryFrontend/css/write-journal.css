@@ -240,8 +240,8 @@ body {
 } */
 
 .write-field textarea {
-    font-weight: 300;
-    font-size: 1.9vh;
+    font-weight: 100;
+    font-size: 1.7vh;
     background: transparent;
     border: none;
     border-radius: 0;
@@ -343,4 +343,8 @@ body {
     font-size: 1.7vh;
     color: #6B5848;
     text-align: center;
+}
+
+.audience-section[hidden] {
+    display: none;
 }

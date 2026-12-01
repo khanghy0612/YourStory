@@ -21,9 +21,14 @@
                 });
                 const journal = await HandleResponse(response);
                 document.getElementById("title").innerText = journal.title;
+                
                 document.getElementById("content").innerText = journal.content;
-                document.getElementById("day").innerText = new Date(journal.posted_day).toLocaleDateString("vi-VN");
-                document.getElementById("img").src = journal.img_url;
+
+                const postedDay = new Date(journal.posted_day);
+                document.getElementById("day").innerText =
+                    `#Ngày ${postedDay.getDate()} tháng ${postedDay.getMonth() + 1} năm ${postedDay.getFullYear()}`;
+
+                LoadJournalImage(journal.img_url);
             }
             catch( error )
             {
@@ -54,6 +59,27 @@
         }
 
         LoadJournal();
+
+
+        function LoadJournalImage(imageUrl)
+        {
+            const imageSection = document.querySelector(".image-section");
+            const img = document.getElementById("img");
+            const journalHeader = document.querySelector(".journal-header");
+
+            if (imageUrl)
+            {
+                img.src = `${BASE_URL}${imageUrl}`;
+                imageSection.style.display = "flex";
+                journalHeader.classList.remove("no-image");
+            }
+            else
+            {
+                img.removeAttribute("src");
+                imageSection.style.display = "none";
+                journalHeader.classList.add("no-image");
+            }
+        }
 
         async function DeleteJournal()
         {

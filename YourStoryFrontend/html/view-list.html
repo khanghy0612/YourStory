@@ -1,55 +1,93 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>View List</title>
+
+    <title>YourStory</title>
+
+    <link rel="stylesheet" href="../css/view-list.css">
 </head>
 
 <body>
 
     <!-- Back to Lists -->
-    <div>
-        <a onclick="history.back()">
-            Back
-        </a>
+    <div class="back-section">
+        <button class="back-button" type="button"
+            onclick="window.location.href='lists.html'">
+            Quay lại
+        </button>
     </div>
 
-    <!-- Notice -->
-    <div id="notice"></div>
-    
-    <div>
-        <!-- List Name -->
-        <div>
-            <h1 id="ListName"></h1>
+    <!-- Main Container -->
+    <div class="view-list-container">
+
+        <!-- Header -->
+        <div class="view-list-header">
+
+            <!-- Sort Buttons -->
+            <div class="sort-section">
+                <button class="sort-button" type="button"
+                    onclick="LoadList('desc')">
+                    Từ nay tới trước
+                </button>
+
+                <button class="sort-button" type="button"
+                    onclick="LoadList('asc')">
+                    Từ trước tới nay
+                </button>
+            </div>
+
+            <!-- Add Journal -->
+            <a href="add-journal-to-list.html"
+                id="AddJournalLink"
+                class="add-journal-button">
+                + Thêm nhật ký
+            </a>
+
         </div>
 
-        <!-- Created Day -->
-        <div>
-            <h2 id="CreatedDay"></h2>
-        </div>
-
-        <button onclick="LoadList('desc')">
-            New to Old
-        </button>
-
-        <button onclick="LoadList('asc')">
-            Old to New
-        </button>
-
-        <!-- Add Journal -->
-        <a href="add-journal-to-list.html" id="AddJournalLink"> Add Journal </a>
-
-        <!-- Journals of list -->
-        <div id="JournalsContainer"> </div>
+        <!-- Notice -->
+        <div id="notice"></div>
 
         
-        <!-- Rename / Delete -->
-        <button> Rename </button>
-        <button> Delete </button>
+
+        <!-- List Content -->
+        <div class="view-list-content">
+            
+            <div class="list-panel">
+                <div class="list-information">
+                    <h1 id="ListName" class="list-title"></h1>
+
+                    <h2 id="CreatedDay" class="created-day"></h2>
+                </div>
+
+                <!-- Journals -->
+                <div id="JournalsContainer"
+                    class="journal-container">
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- List Actions -->
+        <div class="list-actions">
+            <!-- <button class="list-action-button" type="button">
+                Đổi tên
+            </button> -->
+
+            <button class="list-action-button" type="button">
+                Xóa danh mục
+            </button>
+        </div>
+
     </div>
 
+    <!-- Scripts -->
     <script src="../js/config.js"></script>
     <script src="../js/view-list.js"></script>
+
 </body>
 </html>

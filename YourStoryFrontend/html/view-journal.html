@@ -1,47 +1,56 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>View Journal</title>
+    <title>YourStory</title>
+
+    <link rel="stylesheet" href="../css/view-journal.css">
 </head>
 
 <body>
     <!-- Back to Journals -->
-    <div>
-        <a onclick="history.back()">
-            Back
-        </a>
-    </div>
-    <!-- Notice -->
-    <div id="notice"></div>
-
-    <div>
-        <!-- Title -->
-        <div>
-            <h1 id="title"></h1>
-        </div>
-
-        <!-- Img -->
-        <div>
-            <img alt="Journal Image" id="img" >
-        </div>
-
-        <!-- Day -->
-        <div> 
-            <p id="day"></p>
-        </div>
-
-        <div> 
-            <p id="content"></p>
-        </div>
-
-        <!-- Add to list / Delete -->
-        <button> Add to list </button>
-        <button onclick="DeleteJournal()"> Delete </button>
+    <div class="back-section">
+        <button class="back-button" type="button"
+            onclick="history.back()">
+            Quay lại
+        </button>
     </div>
 
-    <script src="../js/config.js"> </script>
+    <div class="view-container">
+
+        <!-- Notice -->
+        <div id="notice"></div>
+
+        <article class="journal-view">
+            
+            <!-- Journal header -->
+           <div class="journal-header">
+                <div class="journal-heading">
+                    <div class="date-section">
+                        <p id="day"></p>
+                    </div>
+
+                    <div class="journal-title">
+                        <h1 id="title"></h1>
+                    </div>
+                </div>
+
+                <div class="image-section">
+                    <img id="img" alt="Journal image">
+                </div>
+            </div>
+            
+            <!-- Content: Below header -->
+            <div class="journal-content">
+                <p id="content"></p>
+            </div>
+        </article>
+
+    </div>
+
+    <script src="../js/config.js"></script>
     <script src="../js/view-journal.js"></script>
 </body>
 </html>

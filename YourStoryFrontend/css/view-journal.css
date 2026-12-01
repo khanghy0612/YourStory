@@ -1,0 +1,207 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Lora', sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    padding: 10vh 5vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    letter-spacing: 0.1vh;
+
+    background-color: #DDCEB2;
+    background-image:
+        linear-gradient(
+            to bottom left,
+            rgba(255, 248, 225, 0.45) 0%,
+            rgba(255, 248, 225, 0.20) 35%,
+            rgba(120, 90, 55, 0.08) 65%,
+            rgba(100, 70, 40, 0.30) 100%
+        ),
+        url('../assets/lined-paper.svg');
+
+    background-repeat: no-repeat, repeat;
+    background-size: 100% 100%, 100% 40px;
+}
+
+/* Back button */
+
+.back-section {
+    position: absolute;
+    top: 3vh;
+    left: 4vh;
+}
+
+.back-button {
+    font-family: inherit;
+    font-size: 1.6vh;
+    padding: 8px 20px;
+
+    border: 2px solid #060706;
+    border-radius: 2vh;
+    background-color: #F0E5CC;
+    color: #30251F;
+
+    cursor: pointer;
+    transition: all 0.12s ease;
+}
+
+.back-button:hover,
+.journal-actions button:hover {
+    color: #FAF6EB;
+    background-color: #A18468;
+}
+
+.back-button:active,
+.journal-actions button:active {
+    transform: scale(0.98) translateY(2px);
+}
+
+/* Main container */
+.view-container {
+    position: relative;
+
+    width: 110vh;
+    height: 85vh;
+    padding: 5vh 10vh;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: rgba(255, 248, 225, 0.7);
+    border: 1.5px solid #8B735B;
+    border-radius: 2vh;
+
+    box-shadow: 3px 4px 12px rgba(48, 37, 31, 0.18);
+}
+
+/* Notice */
+
+#notice {
+    font-size: 1.7vh;
+    color: #6B5848;
+    text-align: center;
+}
+
+/* Journal */
+
+.journal-view {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 3vh;
+}
+
+/* Journal header */
+.journal-header {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-left: 2vh;
+    gap: 4vh;
+
+    flex-shrink: 0;
+}
+
+.journal-heading {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    gap: 3vh;
+}
+
+.date-section {
+    width: 100%;
+
+    font-size: 1.7vh;
+    font-weight: 500;
+    color: #30251F;
+
+}
+
+.date-section p {
+    margin: 0;
+}
+
+/* Journal actions */
+.journal-actions {
+    display: flex;
+    align-items: center;
+    gap: 2vh;
+}
+
+/* Image */
+.image-section {
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: translateX(-3vh);
+    flex-shrink: 0;
+}
+
+#img {
+    width: 40vh;
+    height: 30vh;
+
+    object-fit: cover;
+
+    border: 2px solid #6B5848;
+    border-radius: 1vh;
+}
+
+.journal-title {
+    width: 100%;
+    text-align: center;
+    margin-left: 0;
+    transform: translateX(-2vh);
+}
+
+/* Title */
+.journal-title h1 {
+    margin: 0;
+
+    font-size: 3vh;
+    font-weight: 600;
+    color: #30251F;
+
+    overflow-wrap: break-word;
+}
+
+/* Content */
+.journal-content {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+
+    overflow-y: auto;
+
+    font-size: 1.9vh;
+    line-height: 1.8;
+    color: #30251F;
+    letter-spacing: 0;
+}
+
+.journal-content p {
+    margin: 0;
+}
+
+/* Journal without image */
+.journal-header.no-image .journal-heading {
+    width: 100%;
+}

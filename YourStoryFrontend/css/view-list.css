@@ -1,0 +1,406 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Lora', sans-serif;
+    margin: 0;
+    height: 100vh;
+    padding: 8vh 5vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow: hidden;
+
+    background-color: #DDCEB2;
+    background-image:
+        linear-gradient(
+            to bottom left,
+            rgba(255, 248, 225, 0.45) 0%,
+            rgba(255, 248, 225, 0.20) 35%,
+            rgba(120, 90, 55, 0.08) 65%,
+            rgba(100, 70, 40, 0.30) 100%
+        ),
+        url('../assets/lined-paper.svg');
+
+    background-repeat: no-repeat, repeat;
+    background-size: 100% 100%, 100% 40px;
+}
+
+
+button {
+    font-family: inherit;
+}
+
+/* Back Button */
+.back-section {
+    position: absolute;
+    top: 3vh;
+    left: 4vh;
+}
+
+.back-button {
+    font-family: 'Lora', sans-serif;
+    font-size: 1.6vh;
+    padding: 8px 20px;
+
+    border: 2px solid #060706;
+    border-radius: 2vh;
+    background-color: #F0E5CC;
+    cursor: pointer;
+
+    transition: all 0.12s ease;
+}
+
+.back-button:hover {
+    color: #FAF6EB;
+    background-color: #A18468;
+}
+
+.back-button:active {
+    transform: scale(0.98) translateY(2px);
+}
+
+/* Main Container */
+.view-list-container {
+    width: 120vh;
+    height: 84vh;
+    max-width: 140vh;
+    min-width: 0;
+    min-height: 0;
+
+    padding: 3vh;
+    margin-top: 0;
+
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr) max-content;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+
+    column-gap: 2vh;
+    row-gap: 2vh;
+
+    overflow: hidden;
+}
+
+/* Header */
+.view-list-header {
+    display: contents;
+}
+
+/* Sort Buttons */
+.sort-section {
+    grid-column: 1;
+    grid-row: 1;
+
+    display: flex;
+    gap: 1vh;
+    margin-top: 0;
+}
+
+.sort-button {
+    font-family: 'Lora', sans-serif;
+    font-weight: 500;
+    font-size: 1.6vh;
+    height: 4.5vh;
+    padding: 1vh 2vh;
+
+    border: 2px solid #060706;
+    border-radius: 2vh;
+    background-color: #F0E5CC;
+    color: #060706;
+    cursor: pointer;
+
+    transition: all 0.12s ease;
+}
+
+.sort-button:hover {
+    color: #FAF6EB;
+    background-color: #A18468;
+}
+
+.sort-button:active {
+    transform: scale(0.98) translateY(2px);
+}
+
+/* List Information */
+.list-information {
+    grid-column: 2;
+    grid-row: 1;
+
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+}
+
+.list-title {
+    font-size: 3vh;
+    font-weight: 600;
+    font-style: italic;
+    letter-spacing: 0.2vh;
+    color: #060706;
+
+    margin: 0;
+}
+
+.created-day {
+    font-size: 1.8vh;
+    font-style: italic;
+    font-weight: 500;
+    color: #060706;
+
+    margin: 0.5vh 0 0;
+}
+
+/* Add Journal */
+.add-journal-button {
+    grid-column: 3;
+    grid-row: 1;
+
+    font-family: 'Lora', sans-serif;
+    font-size: 1.6vh;
+    font-weight: 500;
+
+    padding: 1vh 2vh;
+
+    border: 2px solid #060706;
+    border-radius: 2vh;
+    background-color: #F0E5CC;
+    color: #060706;
+
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition: background-color 0.12s ease, color 0.12s ease;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.add-journal-button:hover {
+    color: #FAF6EB;
+    background-color: #A18468;
+}
+
+.add-journal-button:active {
+    transform: scale(0.98) translateY(2px);
+}
+
+/* Notice */
+#notice {
+    grid-column: 1 / -1;
+    grid-row: 2;
+
+    font-size: 1.5vh;
+    color: #060706;
+    text-align: center;
+}
+
+/* List Content */
+.view-list-content {
+    grid-column: 1 / -1;
+    grid-row: 3;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* Journal Panel */
+.list-panel {
+    width: 100%;
+    flex: 1;
+
+    min-width: 0;
+    min-height: 0;
+
+    padding: 2.5vh;
+
+    display: flex;
+    flex-direction: column;
+    gap: 2vh;
+
+    overflow: hidden;
+
+    background-color: rgba(240, 229, 204, 0.75);
+    border: 2px solid #060706;
+    border-radius: 1.5vh;
+}
+
+/* Journals Container */
+.journal-container {
+    width: 100%;
+    flex: 1;
+
+    min-width: 0;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 2vh;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Journal Date */
+.journal-date {
+    font-size: 1.8vh;
+    font-style: italic;
+    font-weight: 500;
+    color: #060706;
+
+    margin-top: 0.5vh;
+    margin-left: 9vh;
+
+    align-self: flex-start;
+}
+
+/* Journal Card */
+.journal-card {
+    border: 2px solid #060706;
+    border-radius: 1vh;
+
+    padding: 1vh 1.5vh 1.5vh;
+
+    background-color: #FAF4E6;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.3vh;
+}
+
+.journal-card h3 {
+    margin-top: 0.5vh;
+    margin-bottom: 0.5vh;
+
+    font-style: italic;
+    font-weight: 500;
+
+    align-self: flex-start;
+    margin-left: 6vh;
+}
+
+.journal-date {
+    font-size: 1.8vh;
+    font-style: italic;
+    font-weight: 500;
+    color: #060706;
+    margin-top: 0.5vh;
+    align-self: flex-start;
+    margin-top: 0.5vh;
+    margin-left: 9vh;
+}
+
+/* Journal card */
+.journal-card {
+    border: 2px solid #060706;
+    border-radius: 1vh;
+    padding: 1vh 1.5vh 1.5vh;
+    background-color: #FAF4E6;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3vh;
+}
+
+.journal-card h3 {
+    margin-top: 0.5vh;
+    font-style: italic;
+    margin-bottom: 0.5vh;
+    font-weight: 500;
+    align-self: flex-start;
+    margin-left: 6vh;
+}
+
+/* Journal actions */
+.journal-actions {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 1.5vh;
+    margin-top: 1vh;
+    margin-left: 5vh;
+}
+
+/* Journal buttons */
+.journal-button {
+    width: 9vh;
+    min-width: 0vh;
+    padding: 0.7vh 2vh;
+
+    font-family: 'Lora', sans-serif;
+    font-size: 1.4vh;
+    font-weight: 500;
+
+    align-items: center;
+
+    border: 2px solid #060706;
+    border-radius: 2vh;
+    background-color: #F0E5CC;
+    color: #060706;
+    cursor: pointer;
+
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.journal-button:hover {
+    color: #FAF6EB;
+    background-color: #A18468;
+}
+
+.journal-button:active {
+    transform: scale(0.98) translateY(2px);
+}
+
+
+/* List Actions */
+.list-actions {
+    grid-column: 1 / -1;
+    grid-row: 4;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2vh;
+}
+
+/* List Action Buttons */
+.list-action-button {
+    font-family: 'Lora', sans-serif;
+    font-size: 1.6vh;
+    font-weight: 500;
+
+    padding: 1vh 2vh;
+
+    border: 2px solid #060706;
+    border-radius: 2vh;
+    background-color: #F0E5CC;
+    color: #060706;
+    cursor: pointer;
+
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.list-action-button:hover {
+    color: #FAF6EB;
+    background-color: #A18468;
+}
+
+.list-action-button:active {
+    transform: scale(0.98) translateY(2px);
+}
+

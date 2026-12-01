@@ -189,24 +189,24 @@
     });
 
     async function UploadImage(journalId)
-{
-    const file = document.getElementById("image").files[0];
-
-    const formData = new FormData();
-    formData.append("file", file);
-
-    const response = await fetch(`${URL}/Journal/${journalId}/image`,
     {
-        method: "PUT",
-        headers:
-        {
-            "Authorization": `Bearer ${token}`
-        },
-        body: formData
-    });
+        const file = document.getElementById("image").files[0];
 
-    await HandleResponse(response);
-}
+        const formData = new FormData();
+        formData.append("file", file);
+
+        const response = await fetch(`${URL}/Journal/${journalId}/image`,
+        {
+            method: "PUT",
+            headers:
+            {
+                "Authorization": `Bearer ${token}`
+            },
+            body: formData
+        });
+
+        await HandleResponse(response);
+    }
 
 // Display current date
 const today = new Date();

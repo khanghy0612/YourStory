@@ -147,22 +147,51 @@ namespace YourStoryAPI.Controllers
             return Ok(resultList);
         }
 
-        //DELETE a list
+        ////DELETE a list
+        //[HttpDelete("{id}")]
+        //public IActionResult Delete( int id )
+        //{
+        //    List? resultList = Find(id);
+        //    if (resultList == null)
+        //        return NotFound("Not found");
+
+        //    if (resultList.users_id != GetUserId())
+        //        return Forbid();
+
+        //    //Delete conect with journals
+        //    var connects = _context.L_J.Where(x => x.lists_id == id).ToList();
+        //    _context.L_J.RemoveRange(connects);
+
+        //    //Delete this list
+        //    _context.Lists.Remove(resultList);
+        //    _context.SaveChanges();
+
+        //    return Ok("Deleted");
+        //}
+
+        // DELETE a list
         [HttpDelete("{id}")]
-        public IActionResult Delete( int id )
+        public IActionResult Delete(int id)
         {
             List? resultList = Find(id);
+
             if (resultList == null)
                 return NotFound("Not found");
 
             if (resultList.users_id != GetUserId())
                 return Forbid();
 
-            //Delete conect with journals
-            var connects = _context.L_J.Where(x => x.lists_id == id).ToList();
+            // Delete connections with journals
+            var connects = _context.L_J
+                .Where(x => x.lists_id == id)
+                .ToList();
+
             _context.L_J.RemoveRange(connects);
 
-            //Delete this list
+            // Save deleted connections first
+            _context.SaveChanges();
+
+            // Delete this list
             _context.Lists.Remove(resultList);
             _context.SaveChanges();
 
