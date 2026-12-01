@@ -1,7 +1,8 @@
     const token = CheckLogin();
     const username = localStorage.getItem("username");
+    const writeName = localStorage.getItem("writeName");
 
-    document.getElementById("hello").innerText=`...`;
+    document.getElementById("hello").innerText=`${writeName}, Mùa Đông sao rồi !`;
 
     async function LoadAvatar()
     {

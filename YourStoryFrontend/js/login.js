@@ -11,6 +11,7 @@
             const data = await HandleResponse(response);
             localStorage.setItem("token", data.token );
             localStorage.setItem("username", data.users_name );
+            localStorage.setItem("writeName", data.write_name);
             window.location.href = "home.html";
         }
         catch(error )

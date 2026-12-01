@@ -21,5 +21,7 @@ namespace YourStoryAPI.Models
 
         public string? avatar_url { get; set; }
 
+        public string? write_name { get; set; }
+
     }
 }

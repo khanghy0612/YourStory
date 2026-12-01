@@ -15,6 +15,7 @@
             const data = await HandleResponse(response);
             console.log("Avatar URL:", data.avatar_url);
             console.log("Full URL:", `https://localhost:7145${data.avatar_url}`);
+            document.getElementById("write-name").innerText = data.write_name;
             document.getElementById("username").innerText = data.users_name;
             document.getElementById("email").innerText = data.email;
             document.getElementById("avatar").src = `https://localhost:7145${data.avatar_url}`;
@@ -99,13 +100,14 @@
     }
 
 
+    
     async function RenameUser()
     {
-        const newName = document.getElementById("new-username").value.trim();
+        const newName = document.getElementById("new-write-name").value.trim();
 
         if (!newName)
         {
-            document.getElementById("notice").innerText = "Tên không được để trống.";
+            document.getElementById("notice").innerText = "Bút danh không được để trống.";
             return;
         }
 
@@ -122,11 +124,12 @@
                 body: JSON.stringify(newName)
             });
 
-            await HandleResponse(response);
+            const data = await HandleResponse(response);
 
-            document.getElementById("notice").innerText = "Đổi tên thành công!";
+            document.getElementById("notice").innerText = "Đổi bút danh thành công!";
 
-            localStorage.setItem("username", newName);
+            document.getElementById("write-name").innerText = data.write_name;
+            localStorage.setItem("writeName", data.write_name);
 
             await LoadProfile();
 
@@ -135,15 +138,18 @@
         catch(error)
         {
             console.error(error);
-            document.getElementById("notice").innerText = "Không thể đổi tên.";
+            document.getElementById("notice").innerText = "Không thể đổi bút danh.";
         }
     }
 
-    function ShowRename() {
+
+    function ShowRename()
+    {
         document.getElementById("rename-section").style.display = "block";
         document.getElementById("rename-button").style.display = "none";
 
-        document.getElementById("new-username").value = document.getElementById("username").innerText;
+        document.getElementById("new-write-name").value =
+            document.getElementById("write-name").innerText;
     }
 
     function CancelRename() {

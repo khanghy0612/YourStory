@@ -119,7 +119,7 @@ LIST
 	[X] view-journal
 	[X] add-journal-to-list
 * [X] Chuyển sang tiếng Việt
-* [ ] Loading State
+* [X] Thêm write-name ( Bút danh )
 * [ ] BCrypt Password Hashing
 
 ### 8. Hoàn thiện sản phẩm
@@ -133,6 +133,7 @@ LIST
 
 * [ ] DTO
 * [ ] Service Layer
+* [ ] Loading State
 * [ ] Cache
 * [ ] Export Journal PDF
 * [ ] Claim-based Authorization

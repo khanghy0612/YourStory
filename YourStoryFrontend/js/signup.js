@@ -1,14 +1,22 @@
     async function Signup()
     {
-        const username = document.getElementById("username").value;
-        const email = document.getElementById("email").value;
-        const password = document.getElementById("password").value;
+        const username = document.getElementById("username").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value.trim();
+        const writeName = document.getElementById("write-name").value.trim();
+
+        if (!username || !email || !password || !writeName)
+        {
+            document.getElementById("notice").innerText = "Vui lòng nhập đầy đủ thông tin.";
+            return;
+        }
 
         const user =
         {
             users_name : username,
             email : email,
             pass_word : password,
+            write_name : writeName,
             avatar_url : ""
         }
 

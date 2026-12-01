@@ -43,27 +43,39 @@
 
             <!-- User information -->
             <div class="user-info">
+
+                <!-- Write name -->
                 <div class="username-section">
                     <div class="username-display">
-                        <p id="username">Username</p>
+                        <p>
+                            <span id="write-name"></span>
+                        </p>
 
                         <button type="button" id="rename-button" onclick="ShowRename()">
-                            Đổi tên
+                            Đổi bút danh
                         </button>
                     </div>
 
                     <div id="rename-section" style="display: none;">
-                        <input type="text" id="new-username" placeholder="Nhập tên mới">
+                        <input type="text" id="new-write-name" placeholder="Nhập bút danh mới">
 
                         <button id="Save-button" type="button" onclick="RenameUser()">Lưu</button>
                         <button id="Cancel-button" type="button" onclick="CancelRename()">Hủy</button>
                     </div>
                 </div>
 
+                <!-- Login username -->
+                <p class="info">
+                    Tên đăng nhập: <span id="username"></span>
+                </p>
+
+                <!-- Email -->
                 <p class="info">
                     Email: <span id="email"></span>
                 </p>
+
             </div>
+
 
             
 

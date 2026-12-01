@@ -87,7 +87,8 @@ namespace YourStoryAPI.Controllers
                     user.avatar_url,
                     user.users_name,
                     user.email,
-                    user.created_day
+                    user.created_day,
+                    user.write_name
                 });
         }
 
@@ -108,7 +109,8 @@ namespace YourStoryAPI.Controllers
                     user.avatar_url,
                     user.users_name,
                     user.email,
-                    user.created_day
+                    user.created_day,
+                    user.write_name
                 });
         }
 
@@ -130,6 +132,7 @@ namespace YourStoryAPI.Controllers
                 {
                     user.avatar_url,
                     user.users_name,
+                    user.write_name,
                     user.email,
                     user.created_day
                 });
@@ -138,7 +141,7 @@ namespace YourStoryAPI.Controllers
         //RENAME
         [Authorize]
         [HttpPut("rename")]
-        public IActionResult RenameUser( string newName )
+        public IActionResult RenameUser( [FromBody] string newName )
         {
             int id = int.Parse(User.FindFirst("UserId")!.Value);
 
@@ -149,10 +152,10 @@ namespace YourStoryAPI.Controllers
             if (string.IsNullOrWhiteSpace(newName))
                 return BadRequest();
             
-            user.users_name = newName;
+            user.write_name = newName;
             _context.SaveChanges();
 
-            return Ok(new { users_name = user.users_name });
+            return Ok(new { write_name = user.write_name });
         }
 
 
@@ -180,7 +183,8 @@ namespace YourStoryAPI.Controllers
                     user.avatar_url,
                     user.users_name,
                     user.email,
-                    user.created_day
+                    user.created_day,
+                    user.write_name
                 });
         }
 
