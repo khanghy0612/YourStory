@@ -1,5 +1,8 @@
     const token = CheckLogin();
 
+    const avatar = document.getElementById("avatar");
+    const defaultAvatar = "../assets/default-avatar.jpg";
+
     async function LoadProfile()
     {
         try
@@ -18,7 +21,15 @@
             document.getElementById("write-name").innerText = data.write_name;
             document.getElementById("username").innerText = data.users_name;
             document.getElementById("email").innerText = data.email;
-            document.getElementById("avatar").src = `https://localhost:7145${data.avatar_url}`;
+            if (data.avatar_url)
+            {
+                avatar.src = `https://localhost:7145${data.avatar_url}`;
+            }
+            else
+            {
+                avatar.src = defaultAvatar;
+            }
+
         }
         catch( error )
         {

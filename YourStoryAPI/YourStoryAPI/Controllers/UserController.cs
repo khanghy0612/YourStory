@@ -78,6 +78,9 @@ namespace YourStoryAPI.Controllers
 
             user.created_day = DateTime.Now;
 
+            // Hash password
+            user.pass_word = BCrypt.Net.BCrypt.HashPassword(user.pass_word);
+
             _context.Users.Add(user);
             _context.SaveChanges();
 
@@ -95,13 +98,23 @@ namespace YourStoryAPI.Controllers
 
         //LOGIN
         [HttpPost("login")]
-        public IActionResult Login(string username, string pass)
+        public IActionResult Login(string email, string pass)
         {
-            User? user = _context.Users.FirstOrDefault(x => x.users_name == username && x.pass_word == pass);
+            User? user = _context.Users.FirstOrDefault(
+                x => x.email == email);
+
             if (user == null)
-                return Unauthorized("Invalid username or password");
+                return Unauthorized("Invalid email or password");
+
+            bool isPasswordValid = BCrypt.Net.BCrypt.Verify(
+                pass,
+                user.pass_word);
+
+            if (!isPasswordValid)
+                return Unauthorized("Invalid email or password");
 
             string token = GenerateToken(user);
+
             return Ok(
                 new
                 {
@@ -113,6 +126,7 @@ namespace YourStoryAPI.Controllers
                     user.write_name
                 });
         }
+
 
         //VIEW Profile
         [Authorize]
@@ -191,22 +205,30 @@ namespace YourStoryAPI.Controllers
         //CHANGE password
         [Authorize]
         [HttpPut("password")]
-        public IActionResult ChangePassword( string oldpass, string newpass )
+        public IActionResult ChangePassword(string oldpass, string newpass)
         {
             int id = int.Parse(User.FindFirst("UserId")!.Value);
 
             User? user = FindById(id);
-            if( user == null )
+            if (user == null)
                 return NotFound();
 
-            if (user.pass_word != oldpass)
+            // Verify old password
+            bool isPasswordValid = BCrypt.Net.BCrypt.Verify(
+                oldpass,
+                user.pass_word);
+
+            if (!isPasswordValid)
                 return Unauthorized("Old password wrong");
 
-            user.pass_word = newpass;
+            // Hash new password
+            user.pass_word = BCrypt.Net.BCrypt.HashPassword(newpass);
+
             _context.SaveChanges();
 
             return Ok("Completed");
         }
+
 
         //Add Image
         [Authorize]

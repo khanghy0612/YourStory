@@ -1,13 +1,21 @@
     async function Login()
     {
-        const username = document.getElementById("username").value;
+        const email = document.getElementById("email").value;
         const password = document.getElementById("password").value;
 
         document.getElementById("notice").innerText = "";
 
         try
         {
-            const response = await fetch(`${URL}/User/login?username=${username}&pass=${password}`, { method: "POST"});
+            const params = new URLSearchParams({
+            email: email,
+            pass: password
+            });
+
+            const response = await fetch(`${URL}/User/login?${params}`, {
+                method: "POST"
+            });
+
             const data = await HandleResponse(response);
             localStorage.setItem("token", data.token );
             localStorage.setItem("username", data.users_name );
@@ -16,8 +24,8 @@
         }
         catch(error )
         {
-            if (error.message === "401")
-                document.getElementById("notice").innerText = "Sai tên đăng nhập hoặc mật khẩu.";
+            if (error.status === 401)
+                document.getElementById("notice").innerText = "Sai email hoặc mật khẩu.";
 
             else if (error.message === "Failed to fetch")
                 document.getElementById("notice").innerText = "Chưa thể kết nối với máy chủ.";

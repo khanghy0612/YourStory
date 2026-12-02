@@ -106,7 +106,7 @@ LIST
 	[X] Delete Journal from a list
 
 * [X] Error Handling
-* [ ] CSS
+* [X] CSS
 	[X] first-page
 	[X] Login
 	[X] Signup
@@ -120,7 +120,7 @@ LIST
 	[X] add-journal-to-list
 * [X] Chuyển sang tiếng Việt
 * [X] Thêm write-name ( Bút danh )
-* [ ] BCrypt Password Hashing
+* [X] BCrypt Password Hashing
 
 ### 8. Hoàn thiện sản phẩm
 
