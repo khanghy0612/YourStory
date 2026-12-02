@@ -30,7 +30,7 @@
 
 
 
-**\[What is YourStory?](Introduce/About%20YourStory.md)**
+**\[What is YourStory?](https://github.com/khanghy0612/YourStory/blob/main/Introduce/About%20YourStory.md)**
 
 
 
@@ -62,5 +62,5 @@
 
 
 
-**\[View Tech Stack](Introduce/Tech%20Stack.md)**
+**\[View Tech Stack](https://github.com/khanghy0612/YourStory/blob/main/Introduce/Tech%20Stack.md)**
 
