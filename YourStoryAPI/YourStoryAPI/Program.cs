@@ -72,6 +72,7 @@ app.UseAuthentication();
 
 app.UseAuthorization();
 
+app.MapGet("/", () => "YourStory API is running!");
 app.MapControllers();
 
 app.Run();

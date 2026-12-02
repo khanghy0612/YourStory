@@ -1,15 +1,14 @@
+/Private/
 
-# Visual Studio
-.vs/
-*.csproj.user
-
-# .NET build output
 bin/
 obj/
+.vs/
 
-# Private files
-info.txt
-Database/
+*.user
+*.suo
+appsettings.Development.json
+appsettings.Production.json
+appsettings.Local.json
 
-# Azure publish credentials
+/#Private/
 YourStoryAPI/YourStoryAPI/Properties/PublishProfiles/
