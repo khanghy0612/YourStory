@@ -27,7 +27,7 @@
             if (data.avatar_url)
             {
                 document.getElementById("home-avatar").src =
-                    `https://localhost:7145${data.avatar_url}`;
+                    `${BASE_URL}${data.avatar_url}`;
             }
             else 
             {

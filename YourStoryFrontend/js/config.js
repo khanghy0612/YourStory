@@ -1,6 +1,6 @@
-    const URL = "https://localhost:7145/api";
-    const BASE_URL = "https://localhost:7145";
-
+    const URL = "https://yourstory-gjdtdqd7buhzakbt.japaneast-01.azurewebsites.net/api";
+    const BASE_URL = "https://yourstory-gjdtdqd7buhzakbt.japaneast-01.azurewebsites.net";
+    
     function CheckLogin()
     {
         const token = localStorage.getItem("token");

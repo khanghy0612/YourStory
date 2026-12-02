@@ -16,14 +16,12 @@
               } 
             } );
             const data = await HandleResponse(response);
-            console.log("Avatar URL:", data.avatar_url);
-            console.log("Full URL:", `https://localhost:7145${data.avatar_url}`);
             document.getElementById("write-name").innerText = data.write_name;
             document.getElementById("username").innerText = data.users_name;
             document.getElementById("email").innerText = data.email;
             if (data.avatar_url)
             {
-                avatar.src = `https://localhost:7145${data.avatar_url}`;
+                avatar.src = `${BASE_URL}${data.avatar_url}`;
             }
             else
             {
