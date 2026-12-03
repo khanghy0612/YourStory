@@ -152,15 +152,18 @@ button {
 }
 
 .feedback-text {
+    position: fixed;
+    right: 10vh;
+    top: 3vh;
+    width: auto;
     text-align: right;
-    width: 100%;
     box-sizing: border-box;
     color: black;
     font-family: 'Lora', serif;
     font-size: 1.8vh;
     font-weight: 300;
-    margin-right: 10vh;
-    margin-top: 5vh;
+    margin: 0;
+    z-index: 10;
 }
 
 .feedback-text a {
