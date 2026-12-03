@@ -150,3 +150,26 @@ button {
     text-align: center;
     margin-top: -1vh;
 }
+
+.feedback-text {
+    text-align: right;
+    width: 100%;
+    box-sizing: border-box;
+    color: black;
+    font-family: 'Lora', serif;
+    font-size: 1.8vh;
+    font-weight: 300;
+    margin-right: 10vh;
+    margin-top: 5vh;
+}
+
+.feedback-text a {
+    color: black;
+    text-decoration: underline;
+    font-weight: 400;
+}
+
+.feedback-text a:hover {
+    text-decoration: none;
+    font-weight: 600;
+}

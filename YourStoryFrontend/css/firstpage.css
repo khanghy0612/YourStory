@@ -29,6 +29,35 @@ button {
     font-family: inherit;
 }
 
+
+.back-section {
+    position: absolute;
+    top: 3vh;
+    left: 4vh;
+}
+
+.back-button {
+    font-family: 'Lora', sans-serif;
+    font-size: 1.6vh;
+    padding: 8px 20px;
+
+    border: 2px solid #060706;
+    border-radius: 2vh;
+    background-color: #F0E5CC;
+    cursor: pointer;
+
+    transition: all 0.12s ease;
+}
+
+.back-button:hover {
+    color: #FAF6EB;
+    background-color: #A18468;
+}
+
+.back-button:active {
+    transform: scale(0.98) translateY(2px);
+}
+
 .welcome-container {
     text-align: center;
 }
